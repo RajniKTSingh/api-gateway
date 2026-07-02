@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+
+            - id: customer-service
+              uri: lb://CUSTOMER-SERVICE
+              predicates:
+                - Path=/api/customer/**
+              filters:
+                - StripPrefix=2
+
+            - id: kyc-service
+              uri: lb://KYC-SERVICE
+              predicates:
+                - Path=/api/kyc/**
+              filters:
+                - StripPrefix=2
+
+            - id: card-service
+              uri: lb://CARD-SERVICE
+              predicates:
+                - Path=/api/card/**
+              filters:
+                - StripPrefix=2
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
